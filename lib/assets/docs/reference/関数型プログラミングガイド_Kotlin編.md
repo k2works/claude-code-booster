@@ -4,7 +4,7 @@ title: "関数型プログラミングガイド（Kotlin 編）"
 description: "Kotlin の標準ライブラリ、Arrow、kotlinx.coroutines で関数型プログラミングを実践するためのガイド。純粋関数からエラーの型表現、副作用の管理、並行処理、イベントソーシングによるアーキテクチャ設計までを一本の流れで整理する。"
 tags: [reference, kotlin, functional-programming, arrow]
 status: draft
-generated: { by: claude-code/claude-sonnet-5-5, at: 2026-11-13T00:00:00Z }
+generated: { by: claude-code/claude-sonnet-5-5, at: 2026-11-28T09:40:27Z }
 ---
 
 # 関数型プログラミングガイド（Kotlin 編）
@@ -2060,4 +2060,5 @@ pmd check -d src -R fp-kotlin-ruleset.xml -f text --no-cache
 - [Arrow](https://arrow-kt.io/): Kotlin 向けの関数型プログラミングライブラリ
 - [kotlinx.coroutines](https://kotlinlang.org/docs/coroutines-overview.html): Kotlin のコルーチン
 - [detekt](https://detekt.dev/)、[ktlint](https://pinterest.github.io/ktlint/)、[PMD](https://pmd.github.io/): 静的解析ツール
+- [関数型プログラミングガイド（TypeScript 編）](./関数型プログラミングガイド_TypeScript編.md): TypeScript と Effect を扱ったガイド
 - 関連ガイド: [テスト戦略ガイド](./テスト戦略ガイド.md)、[コーディングとテストガイド](./コーディングとテストガイド.md)、[ドメインモデル設計ガイド](./ドメインモデル設計ガイド.md)

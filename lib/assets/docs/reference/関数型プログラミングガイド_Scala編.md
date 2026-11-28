@@ -4,7 +4,7 @@ title: "関数型プログラミングガイド（Scala 編）"
 description: "Scala 3 と Cats、Cats Effect、fs2 で関数型プログラミングを実践するためのガイド。純粋関数、イミュータブルなデータ、Option と Either によるエラーの型表現、IO による副作用管理、並行処理、イベントソーシングによるアーキテクチャ設計、WartRemover と Scalafix によるルール設定までを一本の流れで整理する。"
 tags: [reference, scala, functional-programming, cats]
 status: draft
-generated: { by: claude-sonnet-5-5, at: 2026-11-17T00:00:00Z }
+generated: { by: claude-code/claude-sonnet-5-5, at: 2026-11-28T09:40:27Z }
 ---
 
 # 関数型プログラミングガイド（Scala 編）
@@ -2010,4 +2010,5 @@ Zettai 版は、他の対象との違いを、次のように整理している�
 - [関数型プログラミングガイド（Kotlin 編）](./関数型プログラミングガイド_Kotlin編.md)、[関数型プログラミングガイド（Rust 編）](./関数型プログラミングガイド_Rust編.md): 同じ構成で Kotlin と Rust を扱ったガイド
 - [Cats](https://typelevel.org/cats/)、[Cats Effect](https://typelevel.org/cats-effect/)、[fs2](https://fs2.io/): 型クラス、副作用、ストリーム
 - [WartRemover](https://www.wartremover.org/)、[Scalafix](https://scalacenter.github.io/scalafix/)、[Scalafmt](https://scalameta.org/scalafmt/): 静的解析と整形
+- [関数型プログラミングガイド（TypeScript 編）](./関数型プログラミングガイド_TypeScript編.md): TypeScript と Effect を扱ったガイド
 - 関連ガイド: [テスト戦略ガイド](./テスト戦略ガイド.md)、[コーディングとテストガイド](./コーディングとテストガイド.md)、[ドメインモデル設計ガイド](./ドメインモデル設計ガイド.md)

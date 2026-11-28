@@ -4,7 +4,7 @@ title: "関数型プログラミングガイド（Rust 編）"
 description: "Rust の標準ライブラリ、tokio、futures で関数型プログラミングを実践するためのガイド。純粋関数、所有権と不変性、Option と Result によるエラーの型表現、async による副作用管理、並行処理、イベントソーシングによるアーキテクチャ設計、clippy によるルール設定までを一本の流れで整理する。"
 tags: [reference, rust, functional-programming]
 status: draft
-generated: { by: claude-code/claude-sonnet-5-5, at: 2026-11-13T00:00:00Z }
+generated: { by: claude-code/claude-sonnet-5-5, at: 2026-11-28T09:40:27Z }
 ---
 
 # 関数型プログラミングガイド（Rust 編）
@@ -2114,4 +2114,5 @@ Rust の所有権・借用・ライフタイムは、設計を 7 回押した。
 - [関数型プログラミングガイド（Kotlin 編）](./関数型プログラミングガイド_Kotlin編.md): 同じ構成で Kotlin と Arrow を扱ったガイド
 - [Clippy のドキュメント](https://doc.rust-lang.org/clippy/): lint の一覧と設定
 - [tokio](https://tokio.rs/)、[futures](https://docs.rs/futures/): 非同期と並行処理
+- [関数型プログラミングガイド（TypeScript 編）](./関数型プログラミングガイド_TypeScript編.md): TypeScript と Effect を扱ったガイド
 - 関連ガイド: [テスト戦略ガイド](./テスト戦略ガイド.md)、[コーディングとテストガイド](./コーディングとテストガイド.md)、[ドメインモデル設計ガイド](./ドメインモデル設計ガイド.md)
