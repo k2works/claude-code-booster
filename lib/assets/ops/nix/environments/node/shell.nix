@@ -5,10 +5,9 @@ in
 packages.mkShell {
   inherit (baseShell) pure;
   buildInputs = baseShell.buildInputs ++ (with packages; [
-    nodejs_20
-    nodePackages.npm
-    nodePackages.typescript
-    nodePackages.typescript-language-server
+    nodejs_26
+    typescript
+    typescript-language-server
   ]);
   shellHook = ''
     ${baseShell.shellHook}

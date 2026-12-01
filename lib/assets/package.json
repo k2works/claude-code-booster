@@ -36,6 +36,9 @@
   },
   "homepage": "https://github.com/k2works/{project_name}#readme",
   "type": "module",
+  "engines": {
+    "node": ">=26.0.0"
+  },
   "dependencies": {
     "dotenv": "^17.2.3",
     "gulp": "^5.0.0",

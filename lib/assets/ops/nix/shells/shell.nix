@@ -9,7 +9,7 @@ packages.mkShell {
     tmux
     zip
     unzip
-    nodejs_22
+    nodejs_26
     gh
     universal-ctags
   ];
