@@ -1,5 +1,9 @@
 # Docs Update Log
 
+## 2026-12-08
+* **Creation**: [オブジェクト指向開発ガイド](/reference/オブジェクト指向開発ガイド.md) を作成（claude-code/claude-opus-5-5）
+* **Update**: オブジェクト指向開発ガイドの追加に合わせて、[リファレンス索引](/reference/index.md) と MkDocs のナビゲーションに登録し、[ドキュメント索引](/index.md) のリファレンス件数を 50 件に更新（claude-code/claude-fable-5-2）
+
 ## 2026-12-01
 * **Update**: [テンプレートの README](/template/README.md) と [アプリケーション開発環境セットアップ手順書](/template/アプリケーション開発環境セットアップ手順書.md) の Node.js の前提バージョンを 26 に更新（claude-code/claude-sonnet-5-5）
 

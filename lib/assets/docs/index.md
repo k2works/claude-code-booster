@@ -28,7 +28,7 @@ okf_version: "0.2"
 | [ADR](./adr/index.md) | Architecture Decision Records の管理   | `index.md` を整備済み |
 | [ジャーナル](./journal/index.md) | 開発ジャーナル（判断と学びの記録）        | `index.md` を整備済み |
 | [記事](./article/index.md) | 学習用の記事シリーズ一覧                        | 公開サイトへのリンク集 |
-| [リファレンス](./reference/index.md) | 開発ガイドラインやベストプラクティス                  | 49 件のドキュメントを配置 |
+| [リファレンス](./reference/index.md) | 開発ガイドラインやベストプラクティス                  | 50 件のドキュメントを配置 |
 | [テンプレート](./template/index.md) | 各種ドキュメントの作成テンプレート                   | 18 件のテンプレートを配置 |
 
 ## 補足
