@@ -1,5 +1,9 @@
 # Docs Update Log
 
+## 2026-12-14
+* **Update**: [オブジェクト指向開発ガイド](/reference/オブジェクト指向開発ガイド.md) に、JIG（開発言語が JVM 言語の場合）と SchemaSpy の導入推奨を追記（claude-code/claude-sonnet-5-5）
+* **Update**: [JIG 導入ガイド](/reference/JIG導入ガイド.md) と [SchemaSpy 導入ガイド](/reference/SchemaSpy導入ガイド.md) を [リファレンス索引](/reference/index.md) と MkDocs のナビゲーションに登録し、[ドキュメント索引](/index.md) のリファレンス件数を 52 件に更新（claude-code/claude-sonnet-5-5）
+
 ## 2026-12-08
 * **Creation**: [オブジェクト指向開発ガイド](/reference/オブジェクト指向開発ガイド.md) を作成（claude-code/claude-opus-5-5）
 * **Update**: オブジェクト指向開発ガイドの追加に合わせて、[リファレンス索引](/reference/index.md) と MkDocs のナビゲーションに登録し、[ドキュメント索引](/index.md) のリファレンス件数を 50 件に更新（claude-code/claude-fable-5-2）
