@@ -112,3 +112,6 @@ site
 tmp
 .agents
 apps/manual
+# Python
+__pycache__/
+*.pyc
