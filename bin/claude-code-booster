@@ -111,4 +111,34 @@ async function setupProject() {
   // 追加のセットアップ処理があればここに記述
 }
 
-setupProject();
+/**
+ * AI-DLC のテンプレートリポジトリを生成する（--aidlc-template [出力先] [--space 名前] [--force]）.
+ * 生成の道具は lib/aidlc-template、booster 版の中身は lib/aidlc-content/booster にある.
+ * @param {string[]} args コマンドライン引数
+ */
+function generateAidlcTemplate(args) {
+  const { generateTemplate, TemplateError } = require('../lib/aidlc-template');
+  const projectDir = process.env.INIT_CWD || process.cwd();
+  const at = args.indexOf('--aidlc-template');
+  const next = args[at + 1];
+  const outName = next && !next.startsWith('--') ? next : 'aidlc-template';
+  const spaceAt = args.indexOf('--space');
+  try {
+    const result = generateTemplate({
+      contentDir: path.join(__dirname, '..', 'lib', 'aidlc-content', 'booster'),
+      outDir: path.resolve(projectDir, outName),
+      space: spaceAt >= 0 ? args[spaceAt + 1] : undefined,
+      force: args.includes('--force'),
+    });
+    console.log(`[claude-code-booster] Generated AI-DLC template (${result.files.length} files) in "${result.outDir}"`);
+  } catch (err) {
+    console.error(`[claude-code-booster] ${err instanceof TemplateError ? err.message : err.stack}`);
+    process.exitCode = 1;
+  }
+}
+
+if (process.argv.slice(2).includes('--aidlc-template')) {
+  generateAidlcTemplate(process.argv.slice(2));
+} else {
+  setupProject();
+}
