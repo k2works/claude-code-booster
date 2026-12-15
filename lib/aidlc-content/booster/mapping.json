@@ -1,0 +1,30 @@
+{
+  "name": "booster",
+  "sourceRoot": "../../assets/docs/reference",
+  "rules": {
+    "team.md": "rules/team.md",
+    "project.md": "rules/project.md"
+  },
+  "readme": "README.template.md",
+  "documents": [
+    { "file": "AI-DLC用語集.md", "agents": ["aidlc-shared"], "note": "Intent・Unit・Bolt などの用語をこの定義で使う" },
+    { "file": "開発ガイド_AI-DLC版.md", "agents": ["aidlc-shared"], "note": "活動ごとに AI が生成するものと人が検証するものの対応" },
+    { "file": "要件定義ガイド.md", "agents": ["aidlc-product-agent", "aidlc-product-lead-agent"], "note": "要件分析" },
+    { "file": "ユースケース作成ガイド_AI-DLC版.md", "agents": ["aidlc-product-agent", "aidlc-product-lead-agent"], "note": "ユーザーストーリーと Given/When/Then の受入条件" },
+    { "file": "ビジネスアーキテクチャ分析ガイド.md", "agents": ["aidlc-product-agent"], "note": "意図の把握と市場・事業の整理" },
+    { "file": "UI設計ガイド.md", "agents": ["aidlc-design-agent"], "note": "モックアップと画面設計" },
+    { "file": "リリース・イテレーション計画ガイド_AI-DLC版.md", "agents": ["aidlc-delivery-agent", "aidlc-composer-agent"], "note": "Unit 分解、エントロピー評価、Bolt 計画" },
+    { "file": "アーキテクチャ設計ガイド.md", "agents": ["aidlc-architect-agent", "aidlc-architecture-reviewer-agent"], "note": "アーキテクチャの選定と ADR" },
+    { "file": "ドメインモデル設計ガイド.md", "agents": ["aidlc-architect-agent"], "note": "ドメイン設計と機能設計" },
+    { "file": "データモデル設計ガイド.md", "agents": ["aidlc-architect-agent"], "note": "データモデル" },
+    { "file": "非機能要件定義ガイド.md", "agents": ["aidlc-architect-agent", "aidlc-devsecops-agent", "aidlc-compliance-agent"], "note": "NFR 要件と NFR 設計" },
+    { "file": "インフラ設計ガイド.md", "agents": ["aidlc-aws-platform-agent"], "note": "インフラ設計と環境構築" },
+    { "file": "環境変数管理ガイド.md", "agents": ["aidlc-devsecops-agent", "aidlc-aws-platform-agent"], "note": "秘密情報と環境変数の扱い" },
+    { "file": "コーディングとテストガイド_AI-DLC版.md", "agents": ["aidlc-developer-agent", "aidlc-quality-agent"], "note": "TDD の三原則、Bolt 開発フロー、コミット規約" },
+    { "file": "言語別開発ガイド.md", "agents": ["aidlc-developer-agent"], "note": "言語ごとの開発環境とツール" },
+    { "file": "テスト戦略ガイド.md", "agents": ["aidlc-quality-agent"], "note": "テストの種類と配分" },
+    { "file": "リリースガイド.md", "agents": ["aidlc-pipeline-deploy-agent"], "note": "リリース手順" },
+    { "file": "運用スクリプト作成ガイド.md", "agents": ["aidlc-pipeline-deploy-agent", "aidlc-operations-agent"], "note": "運用スクリプト" },
+    { "file": "運用要件定義ガイド.md", "agents": ["aidlc-operations-agent"], "note": "監視・障害対応・運用要件" }
+  ]
+}

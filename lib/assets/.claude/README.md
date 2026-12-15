@@ -109,6 +109,7 @@ Claude Code をより効率的に使うための基本設定テンプレート�
 | `creating-iteration-report` | イテレーション完了報告書を作成。iteration_plan・release_plan・テスト結果からデータ収集。 |
 | `migrating-okf` | プロジェクトドキュメントを OKF 知識バンドルへ移行。仕様バージョンアップと適合性検証にも対応。 |
 | `migrating-ai-dlc` | XP ベースの既存プロジェクトを AI-DLC の運用へ移行し、適合性を検証。 |
+| `generating-aidlc-template` | aidlc-workflows 用のテンプレートリポジトリを booster のガイドから生成し、エージェント別の知識とルールを整える。 |
 | `apply-okf` | 文書の作成・更新・レビュー・廃止時に OKF 規約（フロントマター・verified・index/log）を適用。 |
 | `apply-docs-structure` | ドキュメント構成ガイドに基づく配置判断、新プロジェクトのディレクトリ一式作成、構成検証。 |
 | `apply-living-documentation` | Living Documentation の原則に基づく文書化判断、根拠の補足、キュレーション、用語集・図の自動生成。 |
@@ -236,6 +237,7 @@ Claude Code をより効率的に使うための基本設定テンプレート�
 │   ├── creating-iteration-report/SKILL.md
 │   ├── migrating-okf/SKILL.md
 │   ├── migrating-ai-dlc/SKILL.md
+│   ├── generating-aidlc-template/SKILL.md
 │   ├── apply-okf/SKILL.md
 │   ├── apply-docs-structure/SKILL.md
 │   ├── apply-living-documentation/SKILL.md

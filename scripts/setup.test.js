@@ -155,6 +155,84 @@ async function testProjectFileSurvivesUpdate() {
   assert(skillContent !== 'MODIFIED', '同じディレクトリの SKILL.md は上書きされる');
 }
 
+async function testAidlcTemplate() {
+  console.log('\n[Test] --aidlc-template で AI-DLC のテンプレートを生成する');
+  await fs.emptyDir(tmpDir);
+  run(['--aidlc-template', 'tpl']);
+
+  const out = path.join(tmpDir, 'tpl');
+  const space = path.join(out, 'aidlc', 'spaces', 'default');
+  assert(!(await fs.pathExists(path.join(tmpDir, '.claude'))), 'アセットのコピーは行わない');
+  assert(await fs.pathExists(path.join(out, 'README.md')), 'README.md が生成される');
+  assert(await fs.pathExists(path.join(space, 'memory', 'team.md')), 'memory/team.md が生成される');
+  assert(await fs.pathExists(path.join(space, 'memory', 'project.md')), 'memory/project.md が生成される');
+
+  const manifest = await fs.readJson(path.join(out, '.aidlc-template.json'));
+  const mapping = await fs.readJson(path.join(PROJECT_ROOT, 'lib', 'aidlc-content', 'booster', 'mapping.json'));
+  for (const doc of mapping.documents) {
+    assert(
+      await fs.pathExists(path.join(space, 'knowledge', 'documents', 'booster', doc.file)),
+      `ガイド原本がコピーされる: ${doc.file}`,
+    );
+  }
+  for (const agent of Object.keys(manifest.agents)) {
+    assert(
+      await fs.pathExists(path.join(space, 'knowledge', agent, 'booster-guides.md')),
+      `参照ガイドの索引が生成される: ${agent}`,
+    );
+  }
+  const index = await fs.readFile(path.join(space, 'knowledge', 'aidlc-architect-agent', 'booster-guides.md'), 'utf-8');
+  assert(index.includes('documents/booster/アーキテクチャ設計ガイド.md'), 'architect の索引がアーキテクチャ設計ガイドを指す');
+
+  const readme = await fs.readFile(path.join(out, 'README.md'), 'utf-8');
+  assert(!/\{\{\w+\}\}/.test(readme), 'README に未置換のプレースホルダが残らない');
+}
+
+async function testAidlcTemplateOptions() {
+  console.log('\n[Test] --aidlc-template のスペース名と上書き確認');
+  await fs.emptyDir(tmpDir);
+  run(['--aidlc-template', 'tpl', '--space', 'team-a']);
+  assert(
+    await fs.pathExists(path.join(tmpDir, 'tpl', 'aidlc', 'spaces', 'team-a', 'memory', 'team.md')),
+    '--space で指定したスペースに生成される',
+  );
+
+  let refused = false;
+  try {
+    run(['--aidlc-template', 'tpl']);
+  } catch (err) {
+    refused = err.status === 1;
+  }
+  assert(refused, '空でない出力先には --force なしで書かない');
+
+  run(['--aidlc-template', 'tpl', '--force']);
+  assert(
+    await fs.pathExists(path.join(tmpDir, 'tpl', 'aidlc', 'spaces', 'default', 'memory', 'team.md')),
+    '--force で空でない出力先に生成できる',
+  );
+}
+
+async function testAidlcTemplateRejectsUnknownAgent() {
+  console.log('\n[Test] 知らない振り分け先は生成前に弾く');
+  const { generateTemplate, TemplateError } = require('../lib/aidlc-template');
+  const content = path.join(tmpDir, 'content');
+  await fs.emptyDir(content);
+  await fs.writeFile(path.join(content, 'guide.md'), '# ガイド');
+  await fs.writeJson(path.join(content, 'mapping.json'), {
+    name: 'sample',
+    documents: [{ file: 'guide.md', agents: ['architect'] }],
+  });
+
+  let error;
+  try {
+    generateTemplate({ contentDir: content, outDir: path.join(tmpDir, 'out') });
+  } catch (err) {
+    error = err;
+  }
+  assert(error instanceof TemplateError && error.message.includes('architect'), 'フォルダ名が一致しない振り分け先を報告する');
+  assert(!(await fs.pathExists(path.join(tmpDir, 'out'))), '検査に失敗したら何も書かない');
+}
+
 // --- 実行 ---
 
 (async () => {
@@ -163,6 +241,9 @@ async function testProjectFileSurvivesUpdate() {
     await testInitialSetup();
     await testUpdateOption();
     await testProjectFileSurvivesUpdate();
+    await testAidlcTemplate();
+    await testAidlcTemplateOptions();
+    await testAidlcTemplateRejectsUnknownAgent();
   } catch (err) {
     console.error('\nUnexpected error:', err);
     failed++;
