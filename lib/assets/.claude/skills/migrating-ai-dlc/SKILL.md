@@ -145,7 +145,7 @@ python .claude/skills/migrating-ai-dlc/scripts/aidlc_check.py --project <project
 
 #### ステップ 8：進行中のイテレーション計画を Bolt 計画に読み替える
 
-進行中の `iteration_plan-N.md` から、同じ番号の `bolt_plan-N.md` を作る。Bolt は **一緒に届ける、1 つ以上の Unit にまたがる作業のまとまり** で、aidlc-workflows の Delivery Planning（2.9）と同じ定義にする。`bolt_plan-N.md` には含める Unit・完了条件・確認したい仮説・担当を書き、Unit ごとのステップ計画を Unit の節として置く（コードを書く前に人が承認する。aidlc-workflows の Plan Approval）。Bolt の大きさは「Unit 1 つ」「関連する Unit のまとまり」「Unit をまたぐ薄い縦割り」から選び、既定は前の 2 つにする。Unit の順序は依存 DAG に従い、Bolt 計画で変えない。Bolt ゴールに「確認したい仮説」を入れ、最初の Bolt に **ウォーキングスケルトン**（エンドツーエンドの最小の縦割りになる Unit）を入れる。ゴールとステップが一致しているか（「API から DB まで通す」ならその層のステップが全部あるか）を確かめる。ゲート密度は「各ステップでゲート」を既定にし、ウォーキングスケルトンの結果で見直すと明記する。元の `iteration_plan-N.md` は `apply-okf` の deprecate で `replaced_by` を付け、削除しない。完了済みのイテレーション計画は触らない。
+進行中の `iteration_plan-N.md` から、同じ番号の `bolt_plan-N.md` を作る。Bolt は **Unit（または依存でつながった小グループ）に対してステージ 3.1〜3.5 を一巡させる構築の 1 回** で、aidlc-workflows の Delivery Planning（2.9）と同じ定義にする。`bolt_plan-N.md` には含める Unit・完了条件・確認したい仮説・担当を書き、Unit ごとのステップ計画を Unit の節として置く（コードを書く前に人が承認する。aidlc-workflows の Plan Approval）。Bolt の大きさは「Unit 1 つ」「関連する Unit のまとまり」「Unit をまたぐ薄い縦割り」から選び、既定は前の 2 つにする。Unit の順序は依存 DAG に従い、Bolt 計画で変えない。Bolt ゴールに「確認したい仮説」を入れ、最初の Bolt に **ウォーキングスケルトン**（エンドツーエンドの最小の縦割りになる Unit）を入れる。ゴールとステップが一致しているか（「API から DB まで通す」ならその層のステップが全部あるか）を確かめる。ゲート密度は「各ステップでゲート」を既定にし、ウォーキングスケルトンの結果で見直すと明記する。元の `iteration_plan-N.md` は `apply-okf` の deprecate で `replaced_by` を付け、削除しない。完了済みのイテレーション計画は触らない。
 
 #### ステップ 9：ガードレールを書く
 
