@@ -343,9 +343,9 @@ Bolt は 1 つ以上の Unit のまとまりなので、番号は Bolt 計画の
 | Bolt | Bolt 計画の順に整数を取る | Bolt 1、Bolt 2 |
 | 計画の後で追加した Bolt | 次の整数を取り、Bolt 計画に追加の理由を書く | Bolt 5 |
 | Unit | Unit 分解で付けた名前（Bolt 番号とは別） | `unit-order`、`unit-report` |
-| 大きすぎる Unit | Bolt を分けず、Unit 分解に戻って Unit を分ける | `unit-reservation` → `unit-reservation-booking`、`unit-reservation-redesign` |
+| 大きすぎる Unit | Unit 分解に戻って Unit を分ける | `unit-reservation` → `unit-reservation-booking`、`unit-reservation-redesign` |
 
-- 1 つの Unit を複数の Bolt に分けません。Unit が半日を超えそうなら、Unit 分解（参照実装の 2.7）に戻って Unit を分け、依存 DAG と Bolt 計画を更新します
+- Unit が大きすぎるときは、まず Unit 分解（参照実装の 2.7）に戻って Unit を分け、依存 DAG と Bolt 計画を更新します。Unit をまたぐ薄い縦割りの Bolt も選べますが、そのときは Bolt ごとに Unit のどの部分を届けるかを書きます
 - 週は Bolt を束ねて計画を見直す区切りであって、番号の単位ではありません。週の最初の番号を取り直すことはしません
 - 過去に枝番（`99-1` など）で付けた Bolt の表記は書き換えません
 - 採番は計画の作成時（`opening-iteration`）に決め、計画文書のファイル名（`bolt_<番号>_plan.md`）にも使います。Unit ごとのステップ計画は、このファイルに Unit の節として書きます

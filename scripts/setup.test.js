@@ -185,7 +185,7 @@ async function testAidlcTemplate() {
   assert(index.includes('documents/booster/アーキテクチャ設計ガイド.md'), 'architect の索引がアーキテクチャ設計ガイドを指す');
 
   const team = await fs.readFile(path.join(space, 'memory', 'team.md'), 'utf-8');
-  assert(team.includes('1 つの Unit を複数の Bolt に分けない'), 'team.md に Bolt の規律がある');
+  assert(team.includes('Unit の依存 DAG（2.7）を直す'), 'team.md に Bolt の規律がある');
 
   const readme = await fs.readFile(path.join(out, 'README.md'), 'utf-8');
   assert(!/\{\{\w+\}\}/.test(readme), 'README に未置換のプレースホルダが残らない');
