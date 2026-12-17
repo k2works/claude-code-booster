@@ -131,7 +131,7 @@ python .claude/skills/migrating-ai-dlc/scripts/aidlc_check.py --project <project
 
 #### ステップ 6：Unit 分解・依存 DAG・ストーリーマップ
 
-ストーリーを凝集度で **Unit** にまとめ、`docs/requirements/<project>/units.md` に書く。各 Unit には **目的・含まれるストーリー・NFR・リスク・測定基準・推奨 Bolt・エントロピー評価・AI の仮定** を置く。続けて Unit 間の依存 DAG と、ユースケース × Unit × ストーリーの対応表を書き、どの Unit にも入らないストーリーは「未配置」として列挙する。
+ストーリーを凝集度で **Unit** にまとめ、`docs/requirements/<project>/units.md` に書く。各 Unit には **目的・含まれるストーリー・NFR・リスク・測定基準・依存（依存する Unit）・エントロピー評価・AI の仮定** を置く。続けて Unit 間の依存 DAG と、ユースケース × Unit × ストーリーの対応表を書き、どの Unit にも入らないストーリーは「未配置」として列挙する。
 
 - **Unit の条件** は「独立して開発・デプロイできる」こと。ユースケースの境界とは一致させない。境界は設計判断なので、案を示して人の承認を得る
 - **リスク欄は台帳の ID で参照する**（例: `R-01（本番キーを渡さない）`）。ガードレールの本文は `risk_register.md` と各スキルの `PROJECT.md` に置き、units.md に書き写さない。AI は作業のたびに台帳と PROJECT.md を読むが、units.md に埋もれた禁止事項は Unit を読まない作業では見落とされ、二重管理にもなる。台帳がまだ無ければ暫定 ID（`R-P01` など）を振り、ステップ 2 で正式な ID に置き換えると「AI の仮定」に書く
@@ -145,7 +145,7 @@ python .claude/skills/migrating-ai-dlc/scripts/aidlc_check.py --project <project
 
 #### ステップ 8：進行中のイテレーション計画を Bolt 計画に読み替える
 
-進行中の `iteration_plan-N.md` から、同じ番号の `bolt_plan-N.md` を作る。Bolt ゴールに「確認したい仮説」を入れ、最初の Bolt を **ウォーキングスケルトン**（エンドツーエンドの最小の縦割り）にする。ゴールとステップが一致しているか（「API から DB まで通す」ならその層のステップが全部あるか）を確かめる。ゲート密度は「各ステップでゲート」を既定にし、ウォーキングスケルトンの結果で見直すと明記する。元の `iteration_plan-N.md` は `apply-okf` の deprecate で `replaced_by` を付け、削除しない。完了済みのイテレーション計画は触らない。
+進行中の `iteration_plan-N.md` から、同じ番号の `bolt_plan-N.md` を作る。Bolt は **一緒に届ける 1 つ以上の Unit のまとまり** で、aidlc-workflows の Delivery Planning（2.9）と同じ定義にする。`bolt_plan-N.md` には含める Unit・完了条件・確認したい仮説・担当を書き、Unit ごとのステップ計画を Unit の節として置く（コードを書く前に人が承認する。aidlc-workflows の Plan Approval）。1 つの Unit を複数の Bolt に分けず、分けたくなったらステップ 6 に戻って Unit を分ける。Unit の順序は依存 DAG に従い、Bolt 計画で変えない。Bolt ゴールに「確認したい仮説」を入れ、最初の Bolt に **ウォーキングスケルトン**（エンドツーエンドの最小の縦割りになる Unit）を入れる。ゴールとステップが一致しているか（「API から DB まで通す」ならその層のステップが全部あるか）を確かめる。ゲート密度は「各ステップでゲート」を既定にし、ウォーキングスケルトンの結果で見直すと明記する。元の `iteration_plan-N.md` は `apply-okf` の deprecate で `replaced_by` を付け、削除しない。完了済みのイテレーション計画は触らない。
 
 #### ステップ 9：ガードレールを書く
 
@@ -182,7 +182,7 @@ ERROR は移行が完了していない印、WARN は運用の中で埋めれば
 | CLAUDE.md に「AI-DLC を採用する」節がある | ERROR |
 | AI-DLC 導入ガイド・AI-DLC 版ガイド 4 本・用語集が `docs/reference/` にある | ERROR |
 | `units.md` がある | ERROR |
-| 各 Unit に目的・ストーリー・NFR・リスク・測定基準・推奨 Bolt・エントロピー評価・AI の仮定がある | WARN |
+| 各 Unit に目的・ストーリー・NFR・リスク・測定基準・依存・エントロピー評価・AI の仮定がある | WARN |
 | `units.md` に依存 DAG とストーリーマップがある | WARN |
 | 未配置のストーリーが `release_plan.md` に割り当てられていない | WARN |
 | `risk_register.md` があり、AI に渡せる範囲と確認必須の操作が書かれている | ERROR |
