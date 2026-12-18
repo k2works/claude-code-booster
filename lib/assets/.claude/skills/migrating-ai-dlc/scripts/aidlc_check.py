@@ -31,7 +31,7 @@ REQUIRED_GUIDES = [
     "AI-DLC用語集.md",
 ]
 
-UNIT_FIELDS = ["目的", "ストーリー", "NFR", "リスク", "測定基準", "推奨 Bolt", "エントロピー", "AI の仮定"]
+UNIT_FIELDS = ["目的", "ストーリー", "NFR", "リスク", "測定基準", "依存", "エントロピー", "AI の仮定"]
 
 TDD_KEYWORDS = ["三原則", "Three Laws", "失敗するテスト"]
 
