@@ -1,5 +1,9 @@
 # Docs Update Log
 
+## 2026-12-27
+* **Creation**: [並行処理アプリケーションガイド](/reference/並行処理アプリケーションガイド.md) を作成（claude-code/claude-opus-5-6）
+* **Update**: 並行処理アプリケーションガイドの追加に合わせて、[リファレンス索引](/reference/index.md) と MkDocs のナビゲーションに登録し、[ドキュメント索引](/index.md) のリファレンス件数を 53 件に更新（claude-code/claude-opus-5-6）
+
 ## 2026-12-17
 * **Update**: AI-DLC 版の各ガイド（[用語集](/reference/AI-DLC用語集.md)・[リリース・イテレーション計画ガイド](/reference/リリース・イテレーション計画ガイド_AI-DLC版.md)・[開発ガイド](/reference/開発ガイド_AI-DLC版.md)・[導入ガイド](/reference/AI-DLC導入ガイド.md)・[コーディングとテストガイド](/reference/コーディングとテストガイド_AI-DLC版.md)・[ユースケース作成ガイド](/reference/ユースケース作成ガイド_AI-DLC版.md)）を参照実装 aidlc-workflows の定義に合わせた。Bolt を「一緒に届ける 1 つ以上の Unit のまとまり」（Delivery Planning 2.9）とし、ステップ計画を Unit ごとの Plan Approval、Unit ごとの詳細設計を Construction 3.1〜3.4 に置いた（claude-code/claude-opus-5-5）
 
