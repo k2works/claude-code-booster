@@ -1,6 +1,8 @@
 # Docs Update Log
 
 ## 2026-12-27
+* **Creation**: [形式手法導入ガイド](/reference/形式手法導入ガイド.md) を作成（claude-code/claude-sonnet-5-5）
+* **Update**: 形式手法導入ガイドの追加に合わせて、[リファレンス索引](/reference/index.md) と MkDocs のナビゲーションに登録し、[ドキュメント索引](/index.md) のリファレンス件数を 54 件に更新（claude-code/claude-sonnet-5-5）
 * **Creation**: [並行処理アプリケーションガイド](/reference/並行処理アプリケーションガイド.md) を作成（claude-code/claude-opus-5-6）
 * **Update**: 並行処理アプリケーションガイドの追加に合わせて、[リファレンス索引](/reference/index.md) と MkDocs のナビゲーションに登録し、[ドキュメント索引](/index.md) のリファレンス件数を 53 件に更新（claude-code/claude-opus-5-6）
 
