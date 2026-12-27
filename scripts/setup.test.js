@@ -186,6 +186,7 @@ async function testAidlcTemplate() {
 
   const team = await fs.readFile(path.join(space, 'memory', 'team.md'), 'utf-8');
   assert(team.includes('Unit の依存 DAG（2.7）を直す'), 'team.md に Bolt の規律がある');
+  assert(/^- \*\*Methodology\*\*: tdd$/m.test(team) && /^- \*\*Ordering\*\*: /m.test(team), 'team.md の Testing Posture に Methodology / Ordering がある');
 
   const readme = await fs.readFile(path.join(out, 'README.md'), 'utf-8');
   assert(!/\{\{\w+\}\}/.test(readme), 'README に未置換のプレースホルダが残らない');
