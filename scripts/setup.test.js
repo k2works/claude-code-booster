@@ -237,6 +237,33 @@ async function testAidlcTemplateRejectsUnknownAgent() {
   assert(!(await fs.pathExists(path.join(tmpDir, 'out'))), '検査に失敗したら何も書かない');
 }
 
+async function testReleaseTasksLoad() {
+  console.log('\n[Test] release.js は deploy:prd の有無にかかわらず読み込める');
+  const { Gulp } = require('gulp');
+  const { pathToFileURL } = require('url');
+  const releaseScript = path.join(TEMPLATE_DIR, 'ops', 'scripts', 'release.js');
+  const { default: releaseTasks } = await import(pathToFileURL(releaseScript).href);
+
+  // 展開直後のプロジェクトにはデプロイ用スクリプトが無い
+  const withoutDeploy = new Gulp();
+  let error;
+  try {
+    releaseTasks(withoutDeploy);
+  } catch (err) {
+    error = err;
+  }
+  assert(!error, `deploy:prd が未定義でも読み込みに失敗しない${error ? `: ${error.message}` : ''}`);
+  assert(Boolean(withoutDeploy.task('release:patch')), 'deploy:prd が未定義でも release:patch は登録される');
+  assert(!withoutDeploy.task('release:deploy:patch'), 'deploy:prd が未定義なら release:deploy:patch は登録されない');
+
+  const withDeploy = new Gulp();
+  withDeploy.task('deploy:prd', (done) => done());
+  releaseTasks(withDeploy);
+  for (const type of ['patch', 'minor', 'major']) {
+    assert(Boolean(withDeploy.task(`release:deploy:${type}`)), `deploy:prd があれば release:deploy:${type} が登録される`);
+  }
+}
+
 // --- 実行 ---
 
 (async () => {
@@ -248,6 +275,7 @@ async function testAidlcTemplateRejectsUnknownAgent() {
     await testAidlcTemplate();
     await testAidlcTemplateOptions();
     await testAidlcTemplateRejectsUnknownAgent();
+    await testReleaseTasksLoad();
   } catch (err) {
     console.error('\nUnexpected error:', err);
     failed++;
